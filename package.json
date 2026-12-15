@@ -1,0 +1,16 @@
+{
+  "name": "reelkit",
+  "version": "1.0.0",
+  "description": "Free Hinglish toolkit for short-form creators: reel hooks, captions, script timer and teleprompter.",
+  "main": "src/reelkit-core.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["hinglish", "reels", "creators", "hooks", "captions", "teleprompter", "hindi"],
+  "author": "hai (hainice3)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hainice3/reelkit.git"
+  }
+}

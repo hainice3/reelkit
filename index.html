@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ReelKit — Free Hinglish Reel Hooks, Captions & Script Timer</title>
+<meta name="description" content="Free, offline-friendly toolkit for Hinglish short-form creators: reel hooks, captions with hashtags, script timing and a teleprompter. No sign-up, no API key.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">▶</span>
+      <span>ReelKit</span>
+      <button id="themeToggle" class="ghost" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+    <h1>Reel banana asaan,<br><span class="grad">Hinglish creators ke liye.</span></h1>
+    <p class="sub">Hooks, captions, hashtags, script timer aur teleprompter — sab free, bina sign-up, bina API key. Browser me hi chalta hai.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="hookTitle">
+    <h2 id="hookTitle">🎯 Hook Generator</h2>
+    <p class="hint">Pehli 3 second hi reel ko bachati hain. Topic likho, category chuno, 5 hooks taiyaar.</p>
+    <label for="topic">Topic</label>
+    <input id="topic" type="text" placeholder="e.g. ChatGPT ke free features" autocomplete="off">
+    <label for="category">Category</label>
+    <select id="category">
+      <option value="ai-tech">AI &amp; Tech</option>
+      <option value="study">Study &amp; Exams</option>
+      <option value="motivation">Motivation</option>
+      <option value="facts">Facts &amp; Knowledge</option>
+      <option value="business">Business &amp; Money</option>
+    </select>
+    <button id="makeHooks" class="primary" type="button">Hooks banao</button>
+    <ul id="hooks" class="results" aria-live="polite"></ul>
+  </section>
+
+  <section class="card" aria-labelledby="captionTitle">
+    <h2 id="captionTitle">✍️ Caption Generator</h2>
+    <p class="hint">Upar wale topic aur category se ready-to-post caption, CTA aur hashtags ke saath.</p>
+    <label for="cta">Comment keyword (CTA)</label>
+    <input id="cta" type="text" value="FREE" maxlength="20" autocomplete="off">
+    <button id="makeCaption" class="primary" type="button">Caption banao</button>
+    <textarea id="caption" rows="7" readonly placeholder="Caption yahan aayega…"></textarea>
+    <button id="copyCaption" class="ghost wide" type="button">Caption copy karo</button>
+  </section>
+
+  <section class="card" aria-labelledby="timerTitle">
+    <h2 id="timerTitle">⏱️ Script Timer</h2>
+    <p class="hint">Script paste karo — pata chalega bolne me kitne second lagenge. Draft browser me save rehta hai.</p>
+    <label for="script">Tumhari script</label>
+    <textarea id="script" rows="6" placeholder="Apni reel ki script yahan likho ya paste karo…"></textarea>
+    <label for="target">Target length</label>
+    <select id="target">
+      <option value="30">30 second</option>
+      <option value="45" selected>45 second</option>
+      <option value="60">60 second</option>
+      <option value="90">90 second</option>
+    </select>
+    <p id="fit" class="fit" aria-live="polite">Script likhte hi timing dikhegi.</p>
+    <button id="openPrompter" class="primary" type="button">Teleprompter kholo</button>
+  </section>
+</main>
+
+<div id="prompter" class="prompter" hidden>
+  <div class="prompter-bar">
+    <button id="prompterToggle" type="button">⏸ Ruko</button>
+    <label>Speed <input id="prompterSpeed" type="range" min="1" max="10" value="4"></label>
+    <button id="prompterClose" type="button">✕ Band karo</button>
+  </div>
+  <div id="prompterText" class="prompter-text"></div>
+</div>
+
+<footer class="wrap foot">
+  <p>ReelKit ek free open-source project hai (MIT License). Koi data server par nahi jata — sab kuch tumhare browser me hota hai.</p>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="src/reelkit-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
